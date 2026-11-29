@@ -1,0 +1,82 @@
+``html
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spin Wheel</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #121212;
+      color: #ffffff;
+      padding: 20px;
+    }
+    .wheel-box {
+      width: 240px;
+      height: 240px;
+      margin: 25px auto;
+      border-radius: 50%;
+      border: 6px solid #ffcc00;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: conic-gradient(
+        #ff5722 0deg 90deg,
+        #4caf50 90deg 180deg,
+        #2196f3 180deg 270deg,
+        #9c27b0 270deg 360deg
+      );
+      transition: transform 3s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 1px 1px 3px #000;
+    }
+    button {
+      padding: 12px 28px;
+      font-size: 18px;
+      background: #ffcc00;
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #4caf50;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎯 స్పిన్ చేసి గెలుచుకోండి</h2>
+  <div id="wheel" class="wheel-box">100 | 50 | Try | 500</div>
+  <button onclick="spinWheel()">SPIN</button>
+  <div id="result"></div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    let currentDeg = 0;
+    const rewards = ["100 పాయింట్స్", "50 పాయింట్స్", "మళ్ళీ ప్రయత్నించండి", "500 పాయింట్స్"];
+
+    function spinWheel() {
+      const randomIndex = Math.floor(Math.random() * rewards.length);
+      const extraSpin = 360 * 4 + randomIndex * 90 + 45;
+      currentDeg += extraSpin;
+
+      document.getElementById("wheel").style.transform = `rotate(${currentDeg}deg)`;
+      document.getElementById("result").innerText = "తిరుగుతోంది...";
+
+      setTimeout(() => {
+        const won = rewards[randomIndex];
+        document.getElementById("result").innerText = "ఫలితం: " + won;
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
